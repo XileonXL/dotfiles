@@ -42,6 +42,7 @@
         - opentofu
         - bat
         - gpg
+        - pinentry-mac
         - chatgpt
         - bitwarden
         - htop

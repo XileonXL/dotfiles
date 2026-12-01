@@ -51,6 +51,7 @@
     - helmfile
     - git-crypt
     - gnupg
+    - pinentry
     - imagemagick
     - wl-clipboard
   loop_control:

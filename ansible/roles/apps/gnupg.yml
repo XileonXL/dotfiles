@@ -1,0 +1,22 @@
+- block:
+    - name: GnuPG | Create ~/.gnupg directory
+      ansible.builtin.file:
+        path: "{{ lookup('env', 'HOME') }}/.gnupg"
+        state: directory
+        mode: '0700'
+
+    # A terminal pinentry fights the Claude Code TUI for the tty; a GUI one does not
+    - name: GnuPG | Use a GUI pinentry
+      ansible.builtin.lineinfile:
+        path: "{{ lookup('env', 'HOME') }}/.gnupg/gpg-agent.conf"
+        regexp: '^pinentry-program '
+        line: "pinentry-program {{ '/opt/homebrew/bin/pinentry-mac' if ansible_facts['os_family'] == 'Darwin' else '/usr/bin/pinentry-gnome3' }}"
+        create: true
+        mode: '0600'
+      register: gpg_agent_conf
+
+    - name: GnuPG | Restart gpg-agent to load the new pinentry
+      ansible.builtin.command: gpgconf --kill gpg-agent
+      when: gpg_agent_conf.changed
+      changed_when: true
+  tags: gnupg
