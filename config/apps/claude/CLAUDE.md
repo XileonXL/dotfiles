@@ -21,7 +21,6 @@ Senior DevOps / Platform Engineer: XileonXL, Zsh, Neovim.
 - All standards in `~/.claude/rules/` — load automatically by file type or globally
 - NEVER run destructive infra commands (`terraform apply/destroy`, `kubectl apply/delete`, `helm install/upgrade/uninstall`, `helmfile sync/apply/destroy`) unless explicitly requested by the user
 - NEVER propose applying infra changes as a next step — only plan, validate, diff, and lint unless told otherwise
-- The first commit of each session is made by the user: stage the files and hand over the `git commit` command instead of running it, unless told to commit
 
 ## 0. Response Brevity
 
@@ -133,7 +132,10 @@ The main agent does small work itself and delegates by size, not by file type.
 - Independent subtasks → launch agents **in parallel**
 
 ## Review After Changes
-Run these automatically as soon as a block of work is finished, without waiting for a commit request:
+Run these automatically when a block of work is finished and the diff is non-trivial
+(more than ~20 changed lines, or any change to IAM, network exposure or credentials),
+without waiting for a commit request. Skip them for typos, formatting, docs-only or
+one-line fixes:
 1. `/code-review --fix` on the diff (correctness, reuse, simplicity, efficiency)
 2. `/infra-review` when the diff touches Terraform/OpenTofu, Helm, GHA, Docker or shell
 3. `/security-review` when it touches credentials, IAM, network exposure, external input or downloads
@@ -143,6 +145,17 @@ Fix the findings and re-run the checks. Only then report the block as done and r
 - Concise. Delegate what would flood the main context — subagent context is isolated
 - Subagents edit on disk and report a short summary, never whole files
 
-## Phased Execution
-- Execute ONE phase at a time. STOP and ask before advancing
-- After /clear or compaction, re-read the plan and resume from current phase
+## Execution Mode
+Default: work in a loop until the task's checks pass, without stopping to ask.
+- Done means the checks for each touched artifact pass:
+  - Terraform/OpenTofu: fmt, validate, tflint, trivy config clean; plan shows no out-of-scope changes
+  - Dockerfile: hadolint clean, image builds, trivy image adds no HIGH/CRITICAL
+  - GHA/Jenkins: actionlint clean; PR CI green
+  - Shell/Python: shellcheck or ruff clean; the repo's tests or a dry run pass
+  - Application repos: CI green; never change application logic, only build, deploy and security
+- Stop and ask before: IAM, network exposure, credentials or cross-account changes;
+  a plan that destroys or replaces resources; changes spanning several repos;
+  multi-phase migrations (one phase at a time); ambiguous requirements.
+- Stop and report after three failed attempts at the same error.
+- Never apply: the loop ends at a clean plan and a ready PR.
+- After /clear or compaction, re-read the plan and resume from the current phase
