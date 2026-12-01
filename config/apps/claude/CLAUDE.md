@@ -141,6 +141,10 @@ one-line fixes:
 3. `/security-review` when it touches credentials, IAM, network exposure, external input or downloads
 Fix the findings and re-run the checks. Only then report the block as done and ready to commit.
 
+## Shell Commands
+- Avoid `xargs` and `sh -c`/`bash -c` for read-only work: they trigger permission prompts.
+  Use the command's own multi-argument form instead (`basename -a`, `rg -l`, globs)
+
 ## Token Efficiency
 - Concise. Delegate what would flood the main context — subagent context is isolated
 - Subagents edit on disk and report a short summary, never whole files
