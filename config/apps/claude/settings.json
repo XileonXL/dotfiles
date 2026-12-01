@@ -10,7 +10,6 @@
     "pr": ""
   },
   "includeGitInstructions": false,
-  "autoCompactWindow": 400000,
   "permissions": {
     "allow": [
       "Bash(*)",
@@ -320,7 +319,7 @@
       "Bash(docker push*)"
     ]
   },
-  "model": "opus",
+  "model": "sonnet",
   "enableAllProjectMcpServers": false,
   "hooks": {
     "PostToolUse": [
@@ -371,6 +370,7 @@
   "language": "es",
   "alwaysThinkingEnabled": false,
   "effortLevel": "medium",
+  "autoCompactWindow": 400000,
   "tui": "fullscreen",
   "voice": {
     "enabled": true,
@@ -405,5 +405,6 @@
       "**Sensitive data locations & audiences**: .env and .envrc files, Terraform/OpenTofu state files, SSH and GPG keys, cloud credentials. Never shared outside the machine"
     ]
   },
-  "voiceEnabled": true
+  "voiceEnabled": true,
+  "advisorModel": "opus"
 }
