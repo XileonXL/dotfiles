@@ -56,6 +56,7 @@
         - claude-code
         - imagemagick
         - pngpaste
+        - stats
       loop_control:
         loop_var: package
   when: ansible_facts['os_family'] == 'Darwin'
