@@ -53,6 +53,7 @@ export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 
 function zvm_after_init() {
   bindkey '^p' autosuggest-accept
+  bindkey -M vicmd '^r' atuin-search
 }
 
 # NVM
@@ -66,3 +67,4 @@ export PATH="$PATH:$HOME/.local/share/nvim/mason/bin"
 
 export TG_LOG_CUSTOM_FORMAT="%prefix(path=short-relative,color=gradient,prefix='[',suffix='] ')%tf-path(path=filename,color=cyan,suffix=': ')%msg"
 eval "$(direnv hook zsh)"
+eval "$(atuin init zsh --disable-up-arrow)"
