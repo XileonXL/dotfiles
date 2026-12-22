@@ -218,6 +218,8 @@ return {
       -- Unset TMUX so Claude Code does not wrap OSC 52 in tmux passthrough,
       -- which the Neovim terminal renders as visible base64 garbage
       terminal_cmd = "env -u TMUX claude",
+      -- "auto" prefers a Rex pane over a Neovim split
+      terminal = { provider = "snacks" },
     },
     keys = {
       { "<leader>a", nil, desc = "AI/Claude Code" },
