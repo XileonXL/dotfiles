@@ -1,0 +1,10 @@
+- block:
+    - name: Silence the last login banner
+      ansible.builtin.file:
+        path: "{{ lookup('env', 'HOME') }}/.hushlogin"
+        state: touch
+        mode: '0644'
+        access_time: preserve
+        modification_time: preserve
+      when: ansible_system == 'Darwin'
+  tags: hushlogin
