@@ -97,7 +97,7 @@ outer.right      = 10
     cmd-i         = 'workspace-back-and-forth'
 
     # App launchers
-    cmd-enter   = 'exec-and-forget open -a "Ghostty"'
+    cmd-enter   = 'exec-and-forget open -a "Rex"'
     cmd-alt-b = 'exec-and-forget open -a "Brave Browser"'
     cmd-alt-m = 'exec-and-forget open -a "Spotify"'
     cmd-alt-a = 'exec-and-forget open -a "Claude"'
@@ -147,7 +147,7 @@ if.app-id = 'com.brave.Browser'
 run = 'move-node-to-workspace 1'
 
 [[on-window-detected]]
-if.app-id = 'com.mitchellh.ghostty'
+if.app-id = 'com.superlogical.rex'
 run = ['layout tiling', 'move-node-to-workspace 2']
 
 [[on-window-detected]]
