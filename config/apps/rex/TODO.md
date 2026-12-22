@@ -23,6 +23,9 @@ Settings > Terminal > Typography
 
 ## Pending
 
+- [ ] `prefix w` does nothing: `pane.go_to` reports it is not available in
+  Rex 1.0.1. Find a replacement or retry after an update. Use `prefix s` for
+  sessions meanwhile.
 - [ ] Move these to `init.lua` once Rex supports general settings through `rex.set`.
 - [ ] Optional: script the font with `rex do`
   (`client.setting.terminal.typography.font` and `.size`). Needs Remote Control
