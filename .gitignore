@@ -26,3 +26,7 @@ config/apps/claude/remote-settings.json*
 config/apps/claude/daemon/
 config/apps/claude/daemon.*
 config/apps/claude/jobs/
+config/apps/claude/rex-cmd/
+config/apps/claude/rm-guard/
+config/apps/claude/cc-plugin-buddy/
+config/apps/claude/skills/.trash/
