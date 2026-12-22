@@ -23,6 +23,10 @@ Settings > Terminal > Typography
 
 ## Pending
 
+- [ ] No native pane synchronization (tmux `prefix g`). Option: a custom action
+  in `init.lua` that asks for a command and sends it to every pane in the tab
+  (not live typing). Meanwhile, run tmux inside Rex and press `Ctrl+Space`
+  twice, then `g`.
 - [ ] `prefix w` does nothing: `pane.go_to` reports it is not available in
   Rex 1.0.1. Find a replacement or retry after an update. Use `prefix s` for
   sessions meanwhile.
