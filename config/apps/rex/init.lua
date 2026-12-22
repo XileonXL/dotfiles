@@ -63,3 +63,29 @@ rex.action{
     if err ~= nil then error(err, 0) end
   end,
 }
+
+-- Pastes, without running it, the command Claude Code left for the current tab
+rex.action{
+  name  = "paste_claude",
+  title = "Paste Claude Command",
+  run   = function(ctx)
+    local info, err = rex.call("session.describe_block", {
+      session_id = ctx.session_id,
+      block_id   = ctx.block_id,
+    })
+    if info == nil then error(err, 0) end
+    local path = os.getenv("HOME") .. "/.claude/rex-cmd/" .. info.block.window_id
+    local f = io.open(path, "r")
+    if f == nil then error("no Claude command for this tab", 0) end
+    local cmd = f:read("*a")
+    f:close()
+    local _, paste_err = rex.call("block.event", {
+      session_id = ctx.session_id,
+      block_id   = ctx.block_id,
+      event      = { type = "paste", payload = { text = cmd } },
+    })
+    if paste_err ~= nil then error(paste_err, 0) end
+  end,
+}
+
+rex.bind("ctrl+space>p", "paste_claude")
