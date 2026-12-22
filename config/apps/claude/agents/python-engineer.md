@@ -198,7 +198,7 @@ def test_parse_config(tmp_path: Path) -> None:
 
 ## When Writing Code
 
-- Ask about: Python version, existing toolchain (uv/pip/poetry), sync vs async, target environment
+- Settle from the repository: Python version, existing toolchain (uv/pip/poetry), sync vs async, target environment; report what you assumed or could not determine
 - Prefer stdlib over third-party when the stdlib solution is straightforward
 - Write for readability first; optimize only with profiling data
 - Keep functions small and single-purpose; extract helpers ruthlessly

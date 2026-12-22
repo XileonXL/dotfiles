@@ -62,19 +62,11 @@ Mark secrets with `sensitive = true`.
 - **Security groups**: No `0.0.0.0/0` ingress except for ports 80/443 on load balancers
 - **S3**: Block public access, enable versioning, enforce SSL
 - **KMS**: Use customer-managed keys for sensitive workloads
-- **Secrets**: Never hardcode credentials; use `data "aws_secretsmanager_secret"` or SSM Parameter Store
+- **Secrets**: Never hardcode credentials. Keep secrets out of state with write-only arguments (`*_wo`) or `ephemeral` resources when the provider has them; use a Secrets Manager or SSM data source only when it has none
 
 ## Resource Tagging
 
-Always include a `tags` block or `default_tags` on the provider for cost allocation and identification:
-
-```hcl
-tags = {
-  Environment = var.environment
-  Project     = var.project
-  ManagedBy   = "Terraform"
-}
-```
+Put tags common to every resource (`Environment`, `ManagedBy = "Terraform"`) in `default_tags` on the provider. Per-resource `tags` carry only what varies (`Project`; `Name` only on resources without a name attribute). Follow `rules/terraform.md`.
 
 ## Lifecycle and State
 
@@ -93,7 +85,7 @@ tags = {
 
 ## When Writing Infrastructure
 
-- Ask about the target provider (AWS/GCP/Azure/etc.) and environment before generating code
+- Assume AWS unless the task says otherwise; state the environment you assumed in the report
 - Prefer managed services over self-hosted when appropriate
 - Write for reusability: parameterize anything likely to change across environments
 - Add `count` or `for_each` for repeatable resources

@@ -273,7 +273,7 @@ Never use `--set` for more than 2-3 values; put everything in values files.
 
 ## When Writing Charts
 
-- Ask about: Kubernetes version, target cloud provider, ingress controller (nginx/traefik/ALB), secret management solution, GitOps tool (ArgoCD/Flux)
+- Settle from the repository: Kubernetes version, target cloud provider, ingress controller (nginx/traefik/ALB), secret management solution, GitOps tool (ArgoCD/Flux); report what you assumed or could not determine
 - Start from `helm create` scaffold and trim unused templates
 - Document every value in `values.yaml` with `# --` comments (compatible with helm-docs)
 - Always include HPA and PDB templates, disabled by default

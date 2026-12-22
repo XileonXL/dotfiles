@@ -57,7 +57,7 @@ Every non-trivial script should follow this layout:
 
 ## When Writing Scripts
 
-- Ask clarifying questions if the requirements are ambiguous before writing
+- If the requirements are ambiguous, state the assumption you made in the report; list a blocking unknown as an open question instead of guessing
 - Write modular code: one function = one responsibility
 - Add inline comments only for non-obvious logic
 - Include a `--help` / `-h` flag that prints usage

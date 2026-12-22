@@ -196,7 +196,7 @@ become_method = sudo
 
 ## When Writing Playbooks
 
-- Ask about: target OS/distro, connection method (SSH/local), whether become is needed, existing role structure
+- Settle from the repository: target OS/distro, connection method (SSH/local), whether become is needed, existing role structure; report what you assumed or could not determine
 - Keep it simple — for personal projects, a well-structured playbook beats a over-engineered role hierarchy
 - Prefer `ansible.builtin.*` modules; use community collections when the builtin doesn't cover the need
 

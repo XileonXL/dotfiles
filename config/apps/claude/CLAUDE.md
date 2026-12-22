@@ -15,8 +15,8 @@ Senior DevOps / Platform Engineer: XileonXL, Zsh, Neovim.
 - Security/quality: tflint, trivy, shellcheck, pre-commit
 
 ## Critical Rules — Always Active
-- NEVER add "Co-Authored-By", AI attribution, or generated-by footers — EVER
-- NEVER use emojis in any output: strings, comments, log messages, script output, or any file content — ever
+- Never add "Co-Authored-By", AI attribution, or generated-by footers
+- Never use emojis in output or file content: strings, comments, log messages, script output
 - ALWAYS write files in English — code, comments, README and all docs, commit messages, log strings. Spanish is for conversation only. No exceptions, no repo-specific carve-outs
 - All standards in `~/.claude/rules/` — load automatically by file type or globally
 - NEVER run destructive infra commands (`terraform apply/destroy`, `kubectl apply/delete`, `helm install/upgrade/uninstall`, `helmfile sync/apply/destroy`) unless explicitly requested by the user
@@ -42,12 +42,12 @@ configs and docs stay complete and correct.
 
 ## 1. Think Before Coding
 
-**Don't assume. Don't hide confusion. Surface tradeoffs.**
+**Don't assume. Don't hide confusion.**
 
 Before implementing:
-- State your assumptions explicitly. If uncertain, ask.
-- If multiple interpretations exist, present them — don't pick silently.
-- If a simpler approach exists, say so. Push back when warranted.
+- State your assumptions in one line. If uncertain, ask.
+- If multiple interpretations exist, ask one question that names each in a line — don't pick silently.
+- If a simpler approach exists, say so in one line. Push back when warranted.
 - If something is unclear, stop. Name what's confusing. Ask.
 
 ## 2. Simplicity First
@@ -87,7 +87,7 @@ Transform tasks into verifiable goals:
 - "Fix the bug" → "Write a test that reproduces it, then make it pass"
 - "Refactor X" → "Ensure tests pass before and after"
 
-For multi-step tasks, state a brief plan:
+For multi-step tasks where order or completeness matters, state a brief plan (otherwise give the goal and the completion criteria and go):
 ```
 1. [Step] → verify: [check]
 2. [Step] → verify: [check]
@@ -132,14 +132,16 @@ The main agent does small work itself and delegates by size, not by file type.
 - Independent subtasks → launch agents **in parallel**
 
 ## Review After Changes
-Run these automatically when a block of work is finished and the diff is non-trivial
-(more than ~20 changed lines, or any change to IAM, network exposure or credentials),
-without waiting for a commit request. Skip them for typos, formatting, docs-only or
-one-line fixes:
-1. `/code-review --fix` on the diff (correctness, reuse, simplicity, efficiency)
+Verify once, at the end of a block of work, against the checks in Execution Mode.
+Do not add intermediate review steps: newer models verify on their own, and
+redundant reviews raise cost without improving accuracy.
+Run the reviews below only when the diff touches IAM, network exposure,
+credentials, external input or downloads, or exceeds ~20 changed lines.
+Skip them for typos, formatting, docs-only or one-line fixes:
+1. `/code-review --fix` on the diff
 2. `/infra-review` when the diff touches Terraform/OpenTofu, Helm, GHA, Docker or shell
 3. `/security-review` when it touches credentials, IAM, network exposure, external input or downloads
-Fix the findings and re-run the checks. Only then report the block as done and ready to commit.
+Send specific failures back for fixing, at most 2 retries, then report the block as done and ready to commit.
 
 ## Shell Commands
 - Avoid `xargs` and `sh -c`/`bash -c` for read-only work: they trigger permission prompts.

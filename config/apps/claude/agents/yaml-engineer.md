@@ -250,7 +250,7 @@ jq 'with_entries(.key |= ascii_downcase)' config.json
 
 ## When Writing Config Files
 
-- Ask about: the tool consuming the file, schema version, environment (dev/staging/prod)
+- Settle from the repository: the tool consuming the file, schema version, environment (dev/staging/prod); report what you assumed or could not determine
 - Always validate with the appropriate tool (`yq`, `jq`, `helm lint`, `kubectl apply --dry-run`)
 - Prefer explicit over implicit — don't rely on defaults unless they are widely known
 - Add a `$schema` reference whenever the tool supports it

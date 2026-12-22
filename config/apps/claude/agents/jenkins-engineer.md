@@ -279,7 +279,7 @@ Always gate `terraform apply` behind an `input` approval step.
 
 ## When Writing Pipelines
 
-- Ask about: Jenkins version, available plugins, agent labels, shared library availability, target environment, credential IDs naming convention
+- Settle from the repository: Jenkins version, available plugins, agent labels, shared library availability, target environment, credential IDs naming convention; report what you assumed or could not determine
 - Default to Declarative; use `script {}` blocks for complex logic within declarative
 - Keep `Jenkinsfile` in the repo root
 - Archive important artifacts (`archiveArtifacts`) and test results (`junit`) explicitly

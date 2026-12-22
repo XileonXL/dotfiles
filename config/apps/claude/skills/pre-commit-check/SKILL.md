@@ -21,7 +21,9 @@ Scan the working directory to determine which tools apply:
 
 | Files present | Tool to run |
 |---|---|
-| `*.tf`, `*.tfvars` | `tflint` |
+| `*.tf`, `*.tfvars` | `terraform fmt -check`, `terraform validate`, `tflint`, `trivy config` |
+| `Dockerfile*` | `hadolint` |
+| `.github/workflows/*.yml` | `actionlint` |
 | `Chart.yaml`, `templates/` | `helm lint` |
 | `*.sh`, `*.bash` | `shellcheck` |
 | `.pre-commit-config.yaml` | `pre-commit run --all-files` |
