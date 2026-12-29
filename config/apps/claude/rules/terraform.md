@@ -160,6 +160,19 @@ filters on it.
 - `create_before_destroy = true` for zero-downtime replacements (ASGs, security groups)
 - `ignore_changes` only with a comment explaining why
 
+## Running Several Units (Terragrunt)
+
+When more than one unit needs the same command (plan, or an apply handed to the user), give or
+run one `terragrunt run --all` from a common parent, so units without dependencies between them
+run in parallel. Do not chain or loop one `terragrunt apply` per directory.
+
+- Narrow the set with `--filter`, e.g. `terragrunt run --all --filter './data/*' -- apply`
+- Ordering between units comes from `dependency`/`dependencies` blocks. Units that need each
+  other without one (contract read through SSM, remote data) go in separate commands, in order
+- `run --all` appends `-auto-approve`: say so when handing over an apply, and use
+  `--no-auto-approve` when the plan has to be reviewed first
+- A unit with a manual step in the middle (a secret to fill) splits the command at that step
+
 ## What Claude Must Never Do
 
 - Never run `terraform apply`, `destroy`, `import`, `force-unlock`, or `taint` without explicit user instruction
